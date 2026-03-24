@@ -1,27 +1,52 @@
-# News Summarizer
+# Clean Feed
 
-A Python Script for running RSS feeds locally in a non-distracting environment. There are no calls to action, ads, or links to other stories. I want to create a site for people to consume the news on their own terms. 
+Clean Feed is a Next.js application for aggregating news from various RSS feeds. This repository is open-sourced so that anyone can run the project locally or customize it.
 
-1. Clone the project in your terminal
-   - git clone https://github.com/Willhargrave/News-Reader.git
-   - cd News-Reader
-2. Create a Virtual Environment (Recommended)
-   - Mac/Linux
-      python3 -m venv venv
-      source venv/bin/activate
+## Table of Contents
 
-   - Windows
-       python -m venv venv
-       venv\Scripts\activate
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Database Setup](#database-setup)
+- [Running the Application Locally](#running-the-application-locally)
+- [Additional Notes](#additional-notes)
 
-3. Install the Requirements
-   - (if you don't have pip installed) python3 -m ensurepip --default-pip)
-   - pip install -r requirements.txt
-4. Run The Project
-   non-virtual
-   - python3 summarizer.py
-  virtual (recommended)
-   - flask run
-     
-   By default, the app will be available at http://127.0.0.1:5000/.
-   To stop the server press CTRL + C in the terminal
+## Prerequisites
+
+- **Node.js** (v14 or later recommended)
+- **npm** (or yarn)
+- A local database instance (we recommend PostgreSQL for development)  
+  > Alternatively, you can use SQLite if you update the Prisma configuration accordingly.
+
+## Installation
+
+1. **Clone the Repository**
+
+   ```bash
+   git clone https://github.com/willhargrave/news-display.git
+   cd news-display
+2. **Install Dependencies**
+   npm install
+
+## Configuration
+
+1. **Environmental Variables**
+   cp e.env.example .env
+2. **Edit .env**
+   Update the following variables in your .env file:
+   DATABASE_URL="dev:db"
+
+## Database Setup
+
+1. **Run Database Migrations**
+   -If you haven't created your initial migration yet, run:
+   npx prisma migrate dev --name init
+2. **Generate Prisma Client**
+   - After running migrations, generate the prisma client:
+   npx prisma generate
+
+
+## Running the Application Locally
+- Start the devleopment server with:
+   npm run dev
+   Open your browser and navaigate to http://localhost:3000 to view the application.
