@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "db:setup:dev": "prisma generate --schema=prisma/schema.dev.prisma && prisma db push --schema=prisma/schema.dev.prisma --force-reset && npm run seed",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

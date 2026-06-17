@@ -15,7 +15,7 @@ export default function UrlForm({
   setArticleCount,
 }: UrlFormProps) {
   return (
-    <div className="p-4 border rounded shadow-lg mb-4">
+    <div className="mb-4">
       <div className="flex flex-wrap md:flex-nowrap items-center space-x-4">
         <input
           type="url"

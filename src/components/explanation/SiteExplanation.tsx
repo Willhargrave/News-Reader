@@ -3,8 +3,8 @@
 import BaseExplanation from "./BaseExplanation";
 
 export default function SiteExplanation() {
-  const content = `Generate your personalized news feed by selecting your favorite RSS feeds from our default categories (news, sports, business, technology, climate). You can choose as many RSS feeds as you like which does impact the performance, but there is a limit of 50 total articles you can generate at one time. 
-  You can select from as many RSS feeds as you'd like, and use the slider to control how many articles you want (limit of 20 for each RSS feed). You can also open up the 'Personal' tab to generate articles from your favourite RSS feeds. By default we have links to the source website turned off but you can press the 'Toggle Links' button to enable them on.
-  Registering an account allows you to customize your feeds however you'd like. You can register with just a username and password, we don't require an email to sign up. After signing up you can click click on the user button above to adjust your default settings.`;
+  const content = `Use the dropdown to pick from our curated RSS feeds across news, sport, technology, finance, and climate — or paste in any RSS URL of your own. You can add as many feeds as you like before generating, with a limit of 50 articles total.
+  Use the slider on each feed to control how many articles to pull from it (up to 20 per feed). When multiple feeds are selected, you can choose whether articles are grouped by source or interleaved together. Links to the original articles are hidden by default — use the Toggle Links button to show them.
+  Registering an account lets you build and save your own named feed lists (e.g. Sports, International). You only need a username and password — no email required. Once signed in, use the user icon to adjust your default article count.`;
   return <BaseExplanation title="How It Works" content={content} initiallyExpanded={false} />;
 }

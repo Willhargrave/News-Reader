@@ -21,7 +21,8 @@ export type Feed = {
   };
   
 export type FeedFormProps = {
-    availableFeeds: Feed[]; 
+    availableFeeds: Feed[];
+    siteFeeds: Feed[];
     setAvailableFeeds: Dispatch<SetStateAction<Feed[]>>;
     selectedFeeds: string[];
     setSelectedFeeds: Dispatch<SetStateAction<string[]>>;
@@ -37,6 +38,7 @@ export type FeedFormProps = {
 export type AddFeedFormProps = {
     onFeedAdded: () => void;
     existingCategories: string[];
+    siteFeeds: Feed[];
   };
 
   export interface FeedCategoryProps {

@@ -8,7 +8,6 @@ import FeedForm from "../components/form/FeedForm";
 import ArticleList from "../components/article/ArticleList";
 import SiteExplanation from "@/components/explanation/SiteExplanation";
 import { useSession } from "next-auth/react";
-import feedsData from "../data/feeds.json";
 import { Article, Feed } from "@/types";
 import { FeedCountsProvider} from "./providers/FeedCountContext";
 import Cookies from "js-cookie"
@@ -18,13 +17,13 @@ export default function Home() {
   
   const { data: session } = useSession();
   const [availableFeeds, setAvailableFeeds] = useState<Feed[]>([]);
+  const [siteFeeds, setSiteFeeds] = useState<Feed[]>([]);
   const [selectedFeeds, setSelectedFeeds] = useState<string[]>([]);
   const [initialCounter, setInitialCounter] = useState<number | null>(null);
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [feedLoading, setFeedLoading] = useState<boolean>(false)
   const [linksVisible, setLinksVisible] = useState(false);
-  // const [hasLoadedFeeds, setHasLoadedFeeds] = useState(false);
 
    
 
@@ -42,6 +41,19 @@ export default function Home() {
       return newValue;
     });
   };
+
+  useEffect(() => {
+    async function fetchSiteFeeds() {
+      try {
+        const res = await fetch("/api/site-feeds");
+        const data = await res.json();
+        setSiteFeeds(data.feeds || []);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+    fetchSiteFeeds();
+  }, []);
 
   const refreshFeeds = useCallback(async () => {
     setFeedLoading(true);
@@ -63,7 +75,7 @@ export default function Home() {
         setFeedLoading(false);
       }
     } else {
-      setAvailableFeeds(feedsData);
+      setAvailableFeeds([]);
       setSelectedFeeds([]);
       setFeedLoading(false);
     }
@@ -111,6 +123,7 @@ export default function Home() {
             <div className="p-6 lg:p-12">
             <FeedForm
               availableFeeds={availableFeeds}
+              siteFeeds={siteFeeds}
               setAvailableFeeds={setAvailableFeeds}
               selectedFeeds={selectedFeeds}
               setSelectedFeeds={setSelectedFeeds}
